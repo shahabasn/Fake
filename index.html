@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>System Diagnostic Tool</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="matrix-canvas" style="position: absolute; top:0; left:0; width:100%; height:100%; z-index:0; opacity: 0.15; pointer-events: none;"></canvas>
+  <div class="terminal-container" style="position: relative; z-index: 1;">
+    <header class="header">
+      <div class="terminal-title">&gt;_ SYSTEM_DIAGNOSTICS: INITIALIZING...</div>
+    </header>
+    <main class="terminal-body" id="terminal-logs">
+      <!-- Logs will be inserted dynamically -->
+    </main>
+    <div class="progress-container" id="progress-container">
+      <div class="progress-bar-wrapper">
+        <div class="progress-fill" id="progress-fill"></div>
+        <span class="progress-percentage" id="progress-percentage">0%</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="prank-overlay">
+    <div class="prank-box">
+      <h1 class="prank-title">Hacked!!!</h1>
+      <p class="prank-msg">
+        Relax, this is just a  prank!<br><br>
+        <strong>Prank only — no device was accessed, and no files were read or modified.</strong>
+      </p>
+      <button class="close-btn" id="close-btn">Close Terminal</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

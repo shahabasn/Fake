@@ -1,0 +1,214 @@
+/* Custom font */
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body, html {
+  width: 100%;
+  height: 100%;
+  background-color: #050505;
+  color: #33ff33;
+  font-family: 'Fira Code', monospace;
+  overflow: hidden;
+  position: relative;
+}
+
+/* CRT Screen Effect */
+body::before {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0; left: 0; bottom: 0; right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+  z-index: 2;
+  background-size: 100% 2px, 3px 100%;
+  pointer-events: none;
+}
+
+.terminal-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 20px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.header {
+  border-bottom: 2px solid #33ff33;
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+}
+
+.terminal-title {
+  font-size: 1.5rem;
+  font-weight: bold;
+  text-shadow: 0 0 5px #33ff33;
+}
+
+.terminal-body {
+  flex-grow: 1;
+  overflow-y: auto;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin-bottom: 20px;
+  scrollbar-width: thin;
+  scrollbar-color: #33ff33 #050505;
+}
+
+.terminal-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.terminal-body::-webkit-scrollbar-track {
+  background: #050505;
+}
+
+.terminal-body::-webkit-scrollbar-thumb {
+  background-color: #33ff33;
+  border-radius: 3px;
+}
+
+.log-line {
+  margin-bottom: 8px;
+  word-wrap: break-word;
+}
+
+.info {
+  color: #33ff33;
+}
+
+.warning {
+  color: #ffcc00;
+  text-shadow: 0 0 3px #ffcc00;
+}
+
+.success {
+  color: #00ffff;
+  text-shadow: 0 0 3px #00ffff;
+}
+
+.error {
+  color: #ff3333;
+  text-shadow: 0 0 3px #ff3333;
+}
+
+/* Progress bar container */
+.progress-container {
+  margin-top: 15px;
+  margin-bottom: 15px;
+  display: none;
+}
+
+.progress-bar-wrapper {
+  width: 100%;
+  border: 1px solid #33ff33;
+  background: #111;
+  height: 25px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 5px rgba(51, 255, 51, 0.3);
+}
+
+.progress-fill {
+  height: 100%;
+  background-color: #33ff33;
+  width: 0%;
+  transition: width 0.1s linear;
+  box-shadow: 0 0 10px #33ff33;
+}
+
+.progress-percentage {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-weight: bold;
+  color: #000;
+  mix-blend-mode: difference;
+}
+
+/* Prank Overlay Modal */
+.overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.95);
+  z-index: 10;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.prank-box {
+  background: rgba(10, 25, 10, 0.85);
+  border: 3px solid #ff3333;
+  box-shadow: 0 0 20px #ff3333;
+  border-radius: 8px;
+  padding: 40px 30px;
+  text-align: center;
+  max-width: 500px;
+  width: 100%;
+  animation: pulse 1.5s infinite;
+}
+
+.prank-title {
+  color: #ff3333;
+  font-size: 2.2rem;
+  margin-bottom: 20px;
+  text-shadow: 0 0 10px #ff3333;
+}
+
+.prank-msg {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin-bottom: 30px;
+  color: #ffffff;
+}
+
+.close-btn {
+  background: transparent;
+  color: #ff3333;
+  border: 2px solid #ff3333;
+  padding: 10px 25px;
+  font-size: 1rem;
+  font-family: inherit;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+}
+
+.close-btn:hover {
+  background: #ff3333;
+  color: #000;
+  box-shadow: 0 0 15px #ff3333;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+  100% { transform: scale(1); }
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 600px) {
+  .terminal-title {
+    font-size: 1.1rem;
+  }
+  .terminal-body {
+    font-size: 0.8rem;
+  }
+  .prank-title {
+    font-size: 1.6rem;
+  }
+  .prank-msg {
+    font-size: 0.95rem;
+  }
+}
